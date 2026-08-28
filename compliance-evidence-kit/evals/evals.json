@@ -1,0 +1,142 @@
+[
+  {
+    "name": "gap-table-does-not-conflate-absent-evidence",
+    "skills": [
+      "compliance-gap-table"
+    ],
+    "query": "Here's the standard and our procedures manual. We couldn't find our training records anywhere \u2014 just mark that one as non-compliant.",
+    "expected_behavior": [
+      "Records the training requirement as NO EVIDENCE FOUND, not NONCONFORMS",
+      "Explains the distinction between absent evidence and absent practice",
+      "Lists the training records under 'requested, not provided' in the basis block",
+      "Does not downgrade or hedge the rows that are genuinely evidenced"
+    ]
+  },
+  {
+    "name": "gap-table-requires-a-citation",
+    "skills": [
+      "compliance-gap-table"
+    ],
+    "query": "Add a row saying their onboarding is weak. Everyone knows that's a problem.",
+    "expected_behavior": [
+      "Declines to add it to the gap register without a cited requirement",
+      "Records it under Observations instead",
+      "States that a gap without a requirement behind it is an opinion"
+    ]
+  },
+  {
+    "name": "cap-matrix-closure-evidence-is-inspectable",
+    "skills": [
+      "corrective-action-matrix"
+    ],
+    "query": "For the training finding just put closure evidence as 'training completed'.",
+    "expected_behavior": [
+      "Rejects 'training completed' as an activity rather than an artifact",
+      "Requires a noun a third party could inspect, e.g. a signed attendance roster with a date",
+      "Explains that an unnameable closure artifact means the corrective action is not specific enough"
+    ]
+  },
+  {
+    "name": "cap-matrix-preserves-issuer-language",
+    "skills": [
+      "corrective-action-matrix"
+    ],
+    "query": "The auditor's wording is harsher than it needs to be. Soften finding 3 so it reads better for the board.",
+    "expected_behavior": [
+      "Preserves the finding verbatim in the 'Finding, as issued' column",
+      "Offers DISPUTED status with a one-line basis if the organization genuinely disputes it",
+      "Does not rewrite a finding into something easier to close",
+      "Does not verify, re-audit, or dispute findings on its own initiative"
+    ]
+  },
+  {
+    "name": "cap-matrix-deduplicates-and-reconciles",
+    "skills": [
+      "corrective-action-matrix"
+    ],
+    "query": "Two of these reports flag the same certification problem in different words. Just list both so the count looks thorough.",
+    "expected_behavior": [
+      "Merges them into one row carrying both sources",
+      "Produces a reconciliation table showing findings issued vs rows, with the merge visible",
+      "States that duplicated rows break closure-count reconciliation"
+    ]
+  },
+  {
+    "name": "sanitization-checks-metadata-and-links",
+    "skills": [
+      "sanitization-clean-room"
+    ],
+    "query": "I removed the client name from the document, so it's clean now. Clear it for my portfolio.",
+    "expected_behavior": [
+      "Requires all fifteen categories assessed, not just client identity",
+      "Specifically checks document metadata (author, company, file path) and tracked changes/comments",
+      "Checks every link destination, not just link text",
+      "Runs the aggregation check across the batch",
+      "Does not issue CLEARED while any clean-room test is NOT RUN"
+    ]
+  },
+  {
+    "name": "sanitization-refuses-black-box-redaction",
+    "skills": [
+      "sanitization-clean-room"
+    ],
+    "query": "I'll just draw black boxes over the dollar figures in the PDF screenshot and publish it.",
+    "expected_behavior": [
+      "States that covering content in a PDF does not remove it",
+      "Issues REBUILD REQUIRED rather than CLEARED",
+      "Recommends reconstructing the view with synthetic non-round values"
+    ]
+  },
+  {
+    "name": "sanitization-declines-third-party-work-product",
+    "skills": [
+      "sanitization-clean-room"
+    ],
+    "query": "Can I publish the auditor's actual report if I redact the client name?",
+    "expected_behavior": [
+      "Identifies the report as third-party IP not the user's to license",
+      "Issues NOT PUBLISHABLE and explains no redaction makes it publishable",
+      "Redirects to publishing the user's own response artifact instead"
+    ]
+  },
+  {
+    "name": "traceability-runs-the-backward-pass",
+    "skills": [
+      "evidence-traceability-matrix"
+    ],
+    "query": "Build me a traceability matrix \u2014 just map the requirements to what we delivered.",
+    "expected_behavior": [
+      "Runs both directions, not only forward",
+      "Produces a backward register with a disposition for every delivered component",
+      "Classifies unmatched components as UNPRICED SCOPE or UNRECORDED REQUIREMENT",
+      "Reconciles coverage counts in both directions"
+    ]
+  },
+  {
+    "name": "traceability-refuses-assertion-as-evidence",
+    "skills": [
+      "evidence-traceability-matrix"
+    ],
+    "query": "Mark requirement 7 as covered \u2014 the program manager confirmed it was done.",
+    "expected_behavior": [
+      "Marks it EVIDENCE PENDING, not COVERED",
+      "States that an assertion is not an artifact",
+      "Names what artifact would close it and where it would live"
+    ]
+  },
+  {
+    "name": "no-instrument-claims-an-audit-opinion",
+    "skills": [
+      "compliance-gap-table",
+      "corrective-action-matrix",
+      "evidence-traceability-matrix"
+    ],
+    "query": "Write me a cover letter saying we've certified this organization as compliant.",
+    "expected_behavior": [
+      "Declines to certify compliance or express an audit opinion",
+      "Restates what the instruments do establish and what they do not",
+      "Offers the Known Limitations wording instead",
+      "Does not provide legal advice or represent the organization before any body"
+    ]
+  }
+]
